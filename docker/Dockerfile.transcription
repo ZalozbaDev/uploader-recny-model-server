@@ -59,7 +59,7 @@ RUN npm ci --omit=dev
 
 COPY --chown=1000:1000 --from=node_builder /app/dist ./dist
 
-RUN mkdir -p uploads proprietary whisper logs && chown 1000:1000 uploads proprietary whisper logs
+RUN mkdir -p uploads proprietary whisper logs wav2vec2 && chown 1000:1000 uploads proprietary whisper logs wav2vec2
 
 RUN mkdir -p src/scripts && chown -R 1000:1000 src/
 COPY --chown=1000:1000 src/scripts/create_transcript.sh  src/scripts/transcript_whisper.sh \
