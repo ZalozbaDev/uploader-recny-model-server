@@ -5,3 +5,4 @@ numpy==1.26.4
 ctc_segmentation==1.7.4
 soundfile==0.13.1
 pysrt==1.1.2
+protobuf
