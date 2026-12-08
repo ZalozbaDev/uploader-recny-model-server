@@ -8,7 +8,7 @@ import os
 import re
 import sys
 
-model_name = "/usr/app/src/wav2vec2/Korla/Wav2Vec2BertForCTC-hsb-0"
+model_name = "/usr/app/src/wav2vec2/Korla/Wav2Vec2BertForCTC-hsb-2025"
 # device = "mps"
 device = "cuda"
 

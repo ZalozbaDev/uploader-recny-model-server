@@ -17,6 +17,7 @@ OUTDIR=$2
 
 echo "SOTRA_URL=$SOTRA_URL"
 echo "HF_TOKEN=$HF_TOKEN"
+echo "BAMBORAK_URL=$BAMBORAK_URL"
 
 export TORCH_FORCE_WEIGHTS_ONLY_LOAD=0
 
@@ -27,7 +28,7 @@ if [ "$#" -eq 3 ]; then
 	open-dubbing --input_file $FILENAME --source_language deu --target_language hsb \
 	--hugging_face_token $HF_TOKEN --output_directory $OUTDIR \
 	--translator sotra --apertium_server $SOTRA_URL \
-	--tts bamborak --tts_api_server https://bamborakapi.mudrowak.de/api/tts/ \
+	--tts bamborak --tts_api_server $BAMBORAK_URL \
 	--dubbed_subtitles --original_subtitles --log_level DEBUG --input_srt $SUBSFILE \
 	--device ${OPENDUBBING_DEVICE}
 else
@@ -36,7 +37,7 @@ else
 	open-dubbing --input_file $FILENAME --source_language deu --target_language hsb \
 	--hugging_face_token $HF_TOKEN --output_directory $OUTDIR \
 	--translator sotra --apertium_server $SOTRA_URL \
-	--tts bamborak --tts_api_server https://bamborakapi.mudrowak.de/api/tts/ \
+	--tts bamborak --tts_api_server $BAMBORAK_URL \
 	--dubbed_subtitles --original_subtitles --log_level DEBUG \
 	--device ${OPENDUBBING_DEVICE}
 fi
