@@ -8,9 +8,9 @@ import os
 import re
 import sys
 
-model_name = "Korla/Wav2Vec2BertForCTC-hsb"
+model_name = "/usr/app/src/wav2vec2/Korla/Wav2Vec2BertForCTC-hsb-0"
 # device = "mps"
-device = "cpu"
+device = "cuda"
 
 input_audio = sys.argv[1]
 input_text = sys.argv[2]

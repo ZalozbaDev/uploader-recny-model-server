@@ -34,8 +34,8 @@ touch $PROGRESS
 # RECIKTS_MODEL_BOZA_MSA=misa_2024_08_02.cfg
 RECIKTS_MODEL_BOZA_MSA=merged_47_nnet_v4_trns_118_wordpc_misa.cfg
 WHISPER_MODEL_HSB_BIG=/usr/app/src/whisper/Korla/whisper_large_v3_turbo_hsb-v1/ggml-model.bin
-WHISPER_MODEL_DSB_BIG=/usr/app/src/whisper/Korla/whisper_large_v3_turbo_dsb/ggml-model.bin
-WHISPER_MODEL_GERMAN=large-v2
+WHISPER_MODEL_DSB_BIG=/usr/app/src/whisper/Korla/whisper-large-turbo-v3-dsb-v1/ggml-model.bin
+WHISPER_MODEL_GERMAN=/usr/app/src/whisper/Systran/faster-whisper-large-v2
 
 case $MODEL in
 
@@ -136,10 +136,10 @@ case $MODEL in
 
 		if [ "$DIARIZATION" -gt 0 ]; then
 			# with speaker diarization
-			whisper-ctranslate2 --model $WHISPER_MODEL_GERMAN --output_dir /usr/app/src/uploads/${FOLDERNAME}/ --device cuda --hf_token $HF_TOKEN --language de /usr/app/src/$SOURCEFILE.wav.resample.wav > /usr/app/src/uploads/${FOLDERNAME}/log.log 2>&1
+			whisper-ctranslate2 --model_directory $WHISPER_MODEL_GERMAN --output_dir /usr/app/src/uploads/${FOLDERNAME}/ --device cuda --hf_token $HF_TOKEN --language de /usr/app/src/$SOURCEFILE.wav.resample.wav > /usr/app/src/uploads/${FOLDERNAME}/log.log 2>&1
 		else
 			# no speaker diarization
-			whisper-ctranslate2 --model $WHISPER_MODEL_GERMAN --output_dir /usr/app/src/uploads/${FOLDERNAME}/ --device cuda --language de /usr/app/src/$SOURCEFILE.wav.resample.wav > /usr/app/src/uploads/${FOLDERNAME}/log.log 2>&1
+			whisper-ctranslate2 --model_directory $WHISPER_MODEL_GERMAN --output_dir /usr/app/src/uploads/${FOLDERNAME}/ --device cuda --language de /usr/app/src/$SOURCEFILE.wav.resample.wav > /usr/app/src/uploads/${FOLDERNAME}/log.log 2>&1
 		fi
 		popd
 
